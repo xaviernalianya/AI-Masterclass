@@ -9,16 +9,12 @@ api_key = os.getenv("NEWS_API_KEY")
 if not api_key:
     print("API key not found. Check your .env file and variable name.")
 else:
-    url = "https://newsapi.org/v2/top-headlines"
-    params = {
-        "country": "spain",
-        "pageSize": 5,
-    }
+    url = "https://newsapi.org/v2/top-headlines?country=us&category=business&apiKey=51204fa96c6a420ca41421006d2639d7"
+   
 
     try:
         response = requests.get(
             url,
-            params=params,
             headers={"X-Api-Key": api_key},
             timeout=10,
         )
