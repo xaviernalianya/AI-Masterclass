@@ -6,7 +6,7 @@ from pathlib import Path
 load_dotenv(Path(__file__).with_name(".env"))
 
 api_key = os.getenv("OPENWEATHER_API_KEY")
-city = "Kilisd"
+city = "Kilifi"
 
 url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}&units=metric"
 

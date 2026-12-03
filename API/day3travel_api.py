@@ -16,12 +16,19 @@ def get_weather(city):
 
 
 def get_country_info(country_code):
-    url = f"https://restcountries.com/v3.1/alpha/{country_code}"
-    response = requests.get(url)
-    if response.status_code == 200:
-        return response.json()[0]
-    return None
+    response = requests.get(
+        f"https://restcountries.com/v3.1/alpha/{country_code}"
+    )
 
+    print("Status:", response.status_code)
+    print("Response:", response.json())
+
+    response.raise_for_status()
+
+    data = response.json()
+
+    if isinstance(data, list) and len(data) > 0:
+        return data[0]
 
 def run_tool():
     print("Travel Weather Tool")
