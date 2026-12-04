@@ -1,0 +1,46 @@
+{
+  "coord": {
+    "lon": 36.8167,
+    "lat": -1.2833
+  },
+  "weather": [
+    {
+      "id": 803,
+      "main": "Clouds",
+      "description": "broken clouds",
+      "icon": "04d"
+    }
+  ],
+  "base": "stations",
+  "main": {
+    "temp": 17.62,
+    "feels_like": 17.89,
+    "temp_min": 17.62,
+    "temp_max": 17.62,
+    "pressure": 1017,
+    "humidity": 94,
+    "sea_level": 1017,
+    "grnd_level": 838
+  },
+  "visibility": 10000,
+  "wind": {
+    "speed": 3.37,
+    "deg": 46,
+    "gust": 8.62
+  },
+  "clouds": {
+    "all": 75
+  },
+  "dt": 1796355614,
+  "sys": {
+    "type": 1,
+    "id": 2543,
+    "country": "KE",
+    "sunrise": 1796354239,
+    "sunset": 1796398122
+  },
+  "timezone": 10800,
+  "id": 184745,
+  "name": "Nairobi",
+  "cod": 200
+}

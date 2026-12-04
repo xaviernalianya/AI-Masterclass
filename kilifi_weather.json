@@ -1,0 +1,44 @@
+{
+  "coord": {
+    "lon": 39.8499,
+    "lat": -3.6305
+  },
+  "weather": [
+    {
+      "id": 801,
+      "main": "Clouds",
+      "description": "few clouds",
+      "icon": "02d"
+    }
+  ],
+  "base": "stations",
+  "main": {
+    "temp": 25.73,
+    "feels_like": 26.79,
+    "temp_min": 25.73,
+    "temp_max": 25.73,
+    "pressure": 1013,
+    "humidity": 93,
+    "sea_level": 1013,
+    "grnd_level": 1010
+  },
+  "visibility": 10000,
+  "wind": {
+    "speed": 0.2,
+    "deg": 83,
+    "gust": 0.92
+  },
+  "clouds": {
+    "all": 16
+  },
+  "dt": 1796355950,
+  "sys": {
+    "country": "KE",
+    "sunrise": 1796353280,
+    "sunset": 1796397624
+  },
+  "timezone": 10800,
+  "id": 192067,
+  "name": "Kilifi",
+  "cod": 200
+}

@@ -1,6 +1,19 @@
+"""
+Travel Weather Tool
+-------------------
+Shows weather and country information for any city.
+
+Usage:
+    python day3travel_api.py
+
+Requirements:
+    pip install requests python-dotenv
+    OPENWEATHER_API_KEY in .env file
+"""
 import requests
 import os
 from dotenv import load_dotenv
+import json
 
 load_dotenv()
 
@@ -14,6 +27,10 @@ def get_weather(city):
         return response.json()
     return None
 
+def save_to_file(data, filename):
+    with open(filename, "w") as f:
+        json.dump(data, f, indent=2)
+    print(f"Data saved to {filename}")
 
 def get_country_info(country_code):
     response = requests.get(
@@ -46,6 +63,8 @@ def run_tool():
     if not weather_data:
         print(f"Could not find weather data for '{city}'. Check the city name and try again.")
         return
+    if weather_data:
+        save_to_file(weather_data, f"{city.lower()}_weather.json")
 
     country_code = weather_data["sys"]["country"]
     country_data = get_country_info(country_code)
@@ -64,6 +83,7 @@ def run_tool():
         print(f"Region      : {region}")
         print(f"Population  : {population:,}")
         print(f"Currency    : {currencies}")
+
 
     
 run_tool()
