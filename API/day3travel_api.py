@@ -36,7 +36,7 @@ def run_tool():
     city = input("Enter a city name: ").strip()
 
     if not city:
-        print("No city entered. Exiting.")
+        print("No city entered. Existing.")
         return
 
     print(f"\nFetching data for {city}...")
