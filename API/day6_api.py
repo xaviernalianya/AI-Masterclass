@@ -1,5 +1,6 @@
 import requests
 from bs4 import BeautifulSoup
+import csv
 
 response = requests.get("https://books.toscrape.com/")
 soup = BeautifulSoup(response.text, "html.parser")
@@ -8,8 +9,17 @@ soup = BeautifulSoup(response.text, "html.parser")
 books = soup.find_all("article", class_="product_pod")
 print(f"Found {len(books)} books on this page")
 
+books_data = []
+
 # Get the title and price of each book
 for book in books[:5]:  # first 5 only
     title = book.find("h3").find("a")["title"]
     price = book.find("p", class_="price_color").text
-    print(f"{title}: {price}")
+    rating = book.find("p", class_="star-rating")["class"][1]
+    books_data.append({"title": title, "price": price, "rating": rating})
+
+with open("books.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=["title", "price", "rating"])
+    writer.writeheader()
+    writer.writerows(books_data)
+print(f"Saved {len(books_data)} books to books.csv")
