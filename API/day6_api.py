@@ -1,6 +1,7 @@
 import requests
 from bs4 import BeautifulSoup
 import csv
+import time
 
 response = requests.get("https://books.toscrape.com/")
 soup = BeautifulSoup(response.text, "html.parser")
@@ -22,4 +23,14 @@ with open("books.csv", "w", newline="", encoding="utf-8") as f:
     writer = csv.DictWriter(f, fieldnames=["title", "price", "rating"])
     writer.writeheader()
     writer.writerows(books_data)
+def fetch_page(url, retries=3):
+    for attempt in range(retries):
+        try:
+            response = requests.get(url, timeout=10)
+            response.raise_for_status()
+            return response
+        except requests.RequestException as e:
+            print(f"Attempt {attempt+1} failed: {e}")
+            time.sleep(2)
+    return None
 print(f"Saved {len(books_data)} books to books.csv")
